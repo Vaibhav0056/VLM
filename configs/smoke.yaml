@@ -1,0 +1,8 @@
+extends: colab_t4.yaml
+run_root: artifacts/runs/reference_v2/smoke
+data_root: artifacts/datasets/flickr8k-smoke
+results_root: artifacts/smoke-results
+dataset: {train: 32, validation: 16, test: 16, shuffle_buffer: 128}
+stage1: {epochs: 1, batch: 4}
+stage2: {epochs: 2, batch: 2, accumulation: 2, mode: rotate}
+evaluation: {limit: 10, benchmark_images: 1}

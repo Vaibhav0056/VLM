@@ -1,0 +1,6 @@
+extends: full_flickr8k.yaml
+run_root: artifacts/runs/reference_v2/reference_aligned
+precision: auto
+model: {rank: 64, alpha: 128, lora_dropout: 0.1}
+stage1: {pretrained_lr: 0.00001, new_lr: 0.0001, similarity: mean, learn_temperature: false}
+stage2: {qformer_lr: 0.0001, projector_lr: 0.0005, lora_lr: 0.0005, freeze_epochs: 0}

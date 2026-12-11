@@ -1,0 +1,99 @@
+{
+  "model": "v1",
+  "architecture": "custom_v1",
+  "checkpoint": "checkpoints",
+  "device": "cpu",
+  "images": 100,
+  "total_references": 500,
+  "references_per_image": [
+    5
+  ],
+  "manifest_fingerprint": "583e635cc4473f62e9bcdf4a987155fe3ef335f931484a946c5fe6cbe10c93bf",
+  "seed": 42,
+  "decoding": {
+    "max_new_tokens": 40,
+    "do_sample": false,
+    "num_beams": 1,
+    "temperature": 0.7,
+    "top_k": 50,
+    "top_p": 0.9,
+    "repetition_penalty": 1.0,
+    "use_cache": true
+  },
+  "caption_protocol": "lowercase WordPunct for BLEU, METEOR and CIDEr; ROUGE-L stemmed best reference",
+  "packages": {
+    "nltk": "3.10.4",
+    "rouge-score": "0.1.2",
+    "pycocoevalcap": "1.2",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.0"
+  },
+  "conditions": {
+    "correct": {
+      "BLEU-1": 0.5709430756159728,
+      "BLEU-2": 0.330462484476132,
+      "BLEU-3": 0.1966163179421883,
+      "BLEU-4": 0.12481140686748186,
+      "METEOR": 0.3410281367809012,
+      "ROUGE-L": 0.38480848191776934,
+      "CIDEr": 0.29520241220191296,
+      "teacher_forced_loss": 3.0285386272889077,
+      "target_tokens": 6820
+    },
+    "zero": {
+      "BLEU-1": 0,
+      "BLEU-2": 0,
+      "BLEU-3": 0,
+      "BLEU-4": 0,
+      "METEOR": 0.0,
+      "ROUGE-L": 0.0,
+      "CIDEr": 0.0,
+      "teacher_forced_loss": 3.926155801812225,
+      "target_tokens": 6820,
+      "caption_similarity": 0.0
+    },
+    "shuffled": {
+      "BLEU-1": 0.46049277824978757,
+      "BLEU-2": 0.2088351728431167,
+      "BLEU-3": 0.11143581852578321,
+      "BLEU-4": 0.06729836996603795,
+      "METEOR": 0.24064193564962477,
+      "ROUGE-L": 0.29294369313623103,
+      "CIDEr": 0.0636680392830679,
+      "teacher_forced_loss": 3.448762105007675,
+      "target_tokens": 6820,
+      "caption_similarity": 0.40606125859995773
+    }
+  },
+  "unavailable": {},
+  "latency": {
+    "load_seconds": 1.9672690000152215,
+    "encode_seconds": 0.6060867999913171,
+    "first_token_seconds": 0.7535545666857312,
+    "generation_seconds": 1.1373509000210713,
+    "total_seconds": 1.7434377000123884,
+    "generated_tokens": 16.0,
+    "tokens_per_second": 14.092600326997648,
+    "process_rss_bytes": 1461533354.6666667
+  },
+  "benchmark_images": 3,
+  "parameters": {
+    "total": 241542784,
+    "trainable": 2299456,
+    "trainable_percent": 0.9519870401096313
+  },
+  "validation_perplexity": 17.68676848292376,
+  "retrieval": {
+    "i2t_r1": 0.38999998569488525,
+    "i2t_r5": 0.699999988079071,
+    "i2t_r10": 0.8399999737739563,
+    "t2i_r1": 0.3179999887943268,
+    "t2i_r5": 0.6880000233650208,
+    "t2i_r10": 0.8479999899864197,
+    "mean_recall": 0.63066665828228,
+    "test_contrastive_loss": 2.9102039337158203
+  },
+  "prompt": "Describe this image.\n",
+  "max_caption_sequence_length": 64,
+  "retrieval_cache_dtype": "float32"
+}

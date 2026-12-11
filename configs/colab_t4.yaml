@@ -1,0 +1,5 @@
+extends: full_flickr8k.yaml
+run_root: artifacts/runs/reference_v2/t4
+precision: fp16
+stage2:
+  unfreeze: cross

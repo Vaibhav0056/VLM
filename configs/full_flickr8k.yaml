@@ -1,0 +1,6 @@
+run_root: artifacts/runs/reference_v2/full
+stage1:
+  similarity: query_max
+stage2:
+  mode: all
+  unfreeze: all

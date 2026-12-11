@@ -1,0 +1,34 @@
+{
+  "architecture": "custom_v1",
+  "status": "historical user-reported measurements",
+  "dataset": "Flickr8k",
+  "images": {"train": 1000, "validation": 200, "test": 100},
+  "qformer": {"depth": 2, "queries": 32, "parameters": 18929664},
+  "lora": {"rank": 8, "alpha": 16, "targets": "attention projections", "trainable_parameters": 921600},
+  "stage1": {
+    "batch_size": 32,
+    "initial_train_loss": 2.6589,
+    "final_train_loss": 0.2918,
+    "best_epoch": 4,
+    "i2t_r1": 0.19,
+    "t2i_r1": 0.205,
+    "mean_r1": 0.1975
+  },
+  "stage2": {
+    "batch_size": 8,
+    "qformer_frozen": true,
+    "initial_train_loss": 4.5162,
+    "final_train_loss": 2.2974,
+    "best_epoch": 3,
+    "best_validation_loss": 2.8728,
+    "approximate_validation_perplexity": 17.69
+  },
+  "caption_evaluation": {
+    "test_images": 100,
+    "references_per_image": 1,
+    "BLEU-1": 0.3450920420786622,
+    "BLEU-4": 0.06297562270780464,
+    "METEOR": 0.2501105913496196,
+    "ROUGE-L": 0.3024693568114041
+  }
+}

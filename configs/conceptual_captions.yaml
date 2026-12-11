@@ -1,0 +1,13 @@
+extends: colab_t4.yaml
+data_root: artifacts/datasets/conceptual
+run_root: artifacts/runs/reference_v2/conceptual
+results_root: artifacts/conceptual-results
+dataset:
+  source: google-research-datasets/conceptual_captions
+  revision: main
+  subset: unlabeled
+  kind: conceptual
+  train: 1000
+  validation: 100
+  max_rows: 4000
+  retries: 2

@@ -1,0 +1,21 @@
+[project]
+name = "research-vlm"
+version = "2.0.0"
+description = "Two-stage vision-language captioning research pipeline"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+readme = "README.md"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["vlm_v2", "models"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements-colab.txt"]}
+
+[tool.pytest.ini_options]
+testpaths = ["tests/v2"]
+markers = ["pretrained: requires the pinned Hugging Face checkpoints locally or via Hub access"]
