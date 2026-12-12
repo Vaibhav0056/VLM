@@ -311,7 +311,8 @@ def run_stage(cfg, stage, resume="latest", stage1="best"):
             nominal_count = settings.batch * settings.accumulation
             if stage == 2:
                 nominal_count *= cfg.model.max_length
-            progress = tqdm(total=math.ceil(pair_count / settings.batch), initial=offset, desc=f"Stage {stage} epoch {epoch + 1}")
+            progress = tqdm(total=math.ceil(pair_count / settings.batch), initial=offset,
+                            desc=f"Stage {stage} epoch {epoch + 1}/{settings.epochs}")
             try:
                 for group in batches(iterator, settings.accumulation):
                     optimizer.zero_grad(set_to_none=True)

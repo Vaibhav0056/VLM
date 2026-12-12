@@ -5,12 +5,14 @@
 | Profile | Split limits | Precision on GPU | Stage 2 |
 |---|---|---|---|
 | `smoke` | 32 / 16 / 16 | FP16 | 2 epochs, rotated captions |
+| `quick` | 500 / 100 / 50 | FP16 | 2 epochs, rotated captions and cross-attention unfreezing |
+| `balanced` | 1,000 / 200 / 100 | FP16 | Up to 5 epochs, rotated captions and cross-attention unfreezing after epoch 1 |
 | `small` | 1,000 / 200 / 100 | FP16 | All caption pairs |
 | `colab_t4` | Full | FP16 | All pairs, cross-attention and query unfreezing |
 | `full_flickr8k` | Full | BF16 if available, FP16 otherwise | All pairs, full image-path Q-Former unfreezing |
 | `reference_aligned` | Full | BF16 if available, FP16 otherwise | All pairs, image-path Q-Former trainable from epoch 1 |
 
-All profiles run in FP32 on CPU. Stage 1 defaults to 15 epochs with patience 3. Stage 2 defaults to 10 epochs with patience 3. Optimizer and precision settings live in [the configuration schema](../vlm_v2/config.py). Syntax such as `--set stage2.accumulation=8` applies a validated override.
+All profiles run in FP32 on CPU. The end-to-end notebook defaults to `balanced`, which runs up to 4 Stage 1 epochs. Its Stage 2 schedule visits each training caption once if all five epochs complete. The full profiles default to 15 Stage 1 epochs and 10 Stage 2 epochs, each with patience 3. Optimizer and precision settings live in [the configuration schema](../vlm_v2/config.py). Syntax such as `--set stage2.accumulation=8` applies a validated override.
 
 ## Data and caching
 

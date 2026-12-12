@@ -49,7 +49,7 @@ The default test suite uses tiny locally constructed ViT, DistilBERT and Llama m
 
 ## Google Colab
 
-Open [05 End-to-end pipeline](notebooks/05_end_to_end_pipeline.ipynb) in Colab, select a GPU runtime, and run the cells in order. The first code cell selects the Git branch, Drive root, training profile, sample limits, and enabled stages. Start with `CONFIG_NAME = "smoke"` for the 32/16/16 Flickr8k run, then choose `"colab_t4"` for the full dataset. Keep the same profile and Drive path when resuming. See the [Colab guide](docs/COLAB_GUIDE.md) for all six notebooks and the equivalent CUDA commands.
+Open [05 End-to-end pipeline](notebooks/05_end_to_end_pipeline.ipynb) in Colab, select a GPU runtime, and run the cells in order. The notebook defaults to `CONFIG_NAME = "balanced"` for 1,000 training images, up to 4 Stage 1 epochs, and up to 5 Stage 2 epochs with rotating captions. Choose `"quick"` for 500 training images, `"smoke"` for a short pipeline check, or `"colab_t4"` for full Flickr8k. Keep the same profile and Drive path when resuming. See the [Colab guide](docs/COLAB_GUIDE.md) for all six notebooks and the equivalent CUDA commands.
 
 ## Training from the command line
 

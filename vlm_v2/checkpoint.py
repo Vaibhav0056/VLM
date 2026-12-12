@@ -72,6 +72,14 @@ class Checkpoints:
         path = self.root / name
         save_torch(path, state)
         entry = {"file": name, "sha256": file_digest(path)}
+        if "epoch" in state:
+            entry["progress"] = {
+                "completed_epochs": state["epoch"],
+                "batch_offset": state["offset"],
+                "optimizer_step": state["step"],
+                "phase": state["phase"],
+                "complete": state["done"],
+            }
         manifest = self.entries()
         manifest["latest"] = [entry, *manifest["latest"]][:self.keep]
         if best:

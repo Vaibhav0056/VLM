@@ -10,10 +10,12 @@
 | [05 End-to-end pipeline](../notebooks/05_end_to_end_pipeline.ipynb) | Prepare, cache, train both stages, evaluate, and export in one notebook |
 
 1. Make the source files available on your GitHub branch. Open notebook 05 in Colab and select **Runtime → Change runtime type → T4 GPU**.
-2. Set `BRANCH` if the changes are on a branch other than the repository default. Change `CONFIG_NAME` to `"smoke"` for an end-to-end trial. The default `"colab_t4"` profile uses full Flickr8k.
+2. Set `BRANCH` if the changes are on a branch other than the repository default. The default `"balanced"` profile uses 1,000 training images, up to 4 Stage 1 epochs, and up to 5 Stage 2 epochs. Use `"quick"` for 500 training images, `"smoke"` for a pipeline check, or `"colab_t4"` for full Flickr8k.
 3. Run the notebook cells in order and authorize Drive mounting. The setup uses the existing CUDA PyTorch installation and installs the VLM and evaluation dependencies. If needed, add a read token named `HF_TOKEN` in Colab Secrets.
 4. To resume after a disconnect, reopen the same notebook, use the same paths and settings, and run the cells again. With `PERSIST_CACHE = True`, completed ViT shards are copied back to the local SSD before training. Unfinished shards from a disconnected local runtime are regenerated. Scratch cache storage is under `/content/vlm-cache`. Drive persists manifests, checkpoint snapshots, run logs, evaluation and exports.
 5. Set `DOWNLOAD_ARCHIVE = True` to download the inference archive through the notebook. It is also available in the Drive run’s `exports` directory.
+
+The end-to-end notebook shows the active step, training epoch and batch progress, and subprocess errors as they happen. It prints and saves `run_summary.json` under the Drive run directory with step statuses, the last logged epoch metrics, checkpoint progress, evaluation results, and archive paths. After a disconnect, the checkpoint index records progress through the last saved optimizer update.
 
 ### Colab cannot find `scripts/setup_colab.py`
 

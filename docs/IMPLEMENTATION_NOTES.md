@@ -31,7 +31,7 @@ Large checkpoints, model weights, image directories, caches, environment files a
 
 ## File inventory and suggested commits
 
-- `vlm_v2/` contains the configuration, model, manifest, caching, checkpointing, training, inference, and evaluation modules. `configs/` contains smoke, small, T4, full Flickr8k, reference-aligned, and Conceptual Captions profiles.
+- `vlm_v2/` contains the configuration, model, manifest, caching, checkpointing, training, inference, and evaluation modules. `configs/` contains smoke, quick, balanced, small, T4, full Flickr8k, reference-aligned, and Conceptual Captions profiles.
 - `notebooks/` contains all six Colab entry points. `scripts/setup_colab.py` and `scripts/run_pipeline.py` supply the cloud CLI. `app.py` supplies the Gradio UI.
 - `tests/v2/` contains the CPU fixture, pretrained, export, recovery, and notebook tests. `requirements*.txt` and `pyproject.toml` define setup. `scripts/check_staged.py`, `.gitignore`, and `.githooks/` cover repository hygiene.
 - `README.md`, `docs/`, and `results/v1_baseline.json` document architecture, commands, protocol, and V1 measurements. Include the existing `data/test/captions.csv` when you want the historical V1 subset selector to work from GitHub.

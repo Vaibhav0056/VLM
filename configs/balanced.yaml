@@ -1,0 +1,8 @@
+extends: small.yaml
+run_root: artifacts/runs/reference_v2/balanced
+results_root: artifacts/balanced-results
+stage1:
+  epochs: 4
+stage2:
+  epochs: 5
+  mode: rotate

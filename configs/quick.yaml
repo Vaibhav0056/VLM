@@ -1,0 +1,7 @@
+extends: colab_t4.yaml
+run_root: artifacts/runs/reference_v2/quick
+data_root: artifacts/datasets/flickr8k-quick
+results_root: artifacts/quick-results
+dataset: {train: 500, validation: 100, test: 50, shuffle_buffer: 512}
+stage1: {epochs: 3}
+stage2: {epochs: 2, mode: rotate}

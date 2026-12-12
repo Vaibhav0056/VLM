@@ -1,7 +1,45 @@
 import csv
+import json
 from pathlib import Path
 
 from .io import read_json
+
+
+def saved_run_summary(run_root, results_root):
+    run_root, results_root = Path(run_root), Path(results_root)
+    stages = {}
+    for stage in (1, 2):
+        root = run_root / f"stage{stage}"
+        log = root / "epochs.jsonl"
+        index = root / "index.json"
+        entry = {}
+        if log.is_file():
+            lines = log.read_text(encoding="utf-8").splitlines()
+            if lines:
+                entry["last_completed_epoch"] = json.loads(lines[-1])
+                entry["epoch_log"] = str(log)
+        if index.is_file():
+            manifest = read_json(index)
+            if manifest["latest"]:
+                latest = manifest["latest"][0]
+                entry["latest_checkpoint"] = str(root / latest["file"])
+                if progress := latest.get("progress"):
+                    entry["checkpoint_progress"] = progress
+            if best := manifest["best"]:
+                entry["best_checkpoint"] = str(root / best["file"])
+        stages[f"stage{stage}"] = entry
+
+    summary = {"training": stages}
+    metrics = results_root / "v2" / "metrics.json"
+    predictions = metrics.with_name("predictions.csv")
+    if metrics.is_file():
+        summary["evaluation"] = read_json(metrics)
+        summary["metrics_file"] = str(metrics)
+    if predictions.is_file():
+        summary["predictions_file"] = str(predictions)
+    archives = sorted((run_root / "exports").glob("*.zip"), key=lambda path: path.stat().st_mtime, reverse=True)
+    summary["export_archives"] = [str(path) for path in archives]
+    return summary
 
 
 def training_plots(root, destination, stage=None):

@@ -1,5 +1,6 @@
 import ast
 from argparse import Namespace
+import json
 import os
 from pathlib import Path
 import shutil
@@ -13,6 +14,7 @@ from vlm_v2.cli import cache_data, parser, run_pipeline
 from vlm_v2.config import Config, DecodeConfig
 from vlm_v2.inference import Captioner, export_model
 from vlm_v2.model import CaptionModel, VisionEncoder, language_model, load_tokenizer, make_qformer
+from vlm_v2.report import saved_run_summary
 from vlm_v2.train import run_stage
 
 
@@ -32,6 +34,8 @@ def test_cpu_end_to_end_with_mid_epoch_resume(prepared, monkeypatch, tmp_path):
         patch.setattr(Checkpoints, "save", disconnect)
         with pytest.raises(InterruptedError):
             run_stage(cfg, 1)
+    progress = saved_run_summary(cfg.run_root, cfg.results_root)["training"]["stage1"]["checkpoint_progress"]
+    assert progress["completed_epochs"] == 0 and progress["batch_offset"] == 1
     with pytest.warns(UserWarning, match="optimizer boundary"):
         stage1 = run_stage(cfg, 1)
     assert stage1 and stage1.is_file()
@@ -77,6 +81,10 @@ def test_cpu_end_to_end_with_mid_epoch_resume(prepared, monkeypatch, tmp_path):
     from vlm_v2.report import training_plots, evaluation_plots
     assert len(training_plots(cfg.run_root, tmp_path / "plots")) == 4
     assert len(evaluation_plots(cfg.results_root)) == 3
+    report = saved_run_summary(cfg.run_root, cfg.results_root)
+    assert report["training"]["stage2"]["last_completed_epoch"]["epoch"] == 2
+    assert report["training"]["stage2"]["checkpoint_progress"]["complete"] is True
+    assert report["evaluation"] == summary
     probe = cfg.data_root / "images" / next((cfg.data_root / "images").iterdir()).name
     exported = tmp_path / "export"
     assert exported.with_suffix(".zip").is_file()
@@ -128,6 +136,28 @@ def test_notebook_cells_and_commands():
                             parser().parse_args(args)
     parser().parse_args(["pipeline", "--resume", "latest", "--archive", "--skip", "prepare", "--skip", "cache"])
     assert Path("scripts/setup_colab.py").is_file()
+
+
+def test_colab_summary_records_failed_step(tmp_path):
+    path = Path("notebooks/05_end_to_end_pipeline.ipynb")
+    notebook = json.loads(path.read_text(encoding="utf-8"))
+    source = next(cell["source"] for cell in notebook["cells"] if "summary_path = RUN_ROOT" in cell["source"])
+
+    def vlm(command, *arguments):
+        if command == "stage1":
+            raise RuntimeError("CUDA out of memory")
+
+    namespace = {
+        "RUN_ROOT": tmp_path / "run", "RESULTS_ROOT": tmp_path / "results", "CONFIG_NAME": "quick",
+        "RESUME": "latest", "RUN_STAGE1": True, "RUN_STAGE2": True, "RUN_EVALUATION": True,
+        "RUN_EXPORT": True, "vlm": vlm, "caching": lambda: None,
+    }
+    with pytest.raises(RuntimeError, match="Stage 1 training failed"):
+        exec(compile(source, str(path), "exec"), namespace)
+    summary = json.loads((namespace["RUN_ROOT"] / "run_summary.json").read_text(encoding="utf-8"))
+    assert summary["steps"]["Feature caching"]["status"] == "complete"
+    assert summary["steps"]["Stage 1 training"] == {"status": "failed", "error": "CUDA out of memory"}
+    assert summary["steps"]["Stage 2 training"]["status"] == "pending"
 
 
 @pytest.mark.pretrained
