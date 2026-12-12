@@ -1,8 +1,16 @@
 # VLM · Two-stage vision–language training
 
-A PyTorch image captioning project that connects a frozen Vision Transformer to SmolLM through a learned query bottleneck. V2 trains the bridge for image–text retrieval, then adapts it for caption generation with LoRA. The default `balanced` profile fits a Colab T4 workflow and the exported model also runs on CPU.
+A PyTorch project for training a small vision-language model to describe images. The default `balanced` profile is designed for Colab T4 training, and the exported model runs on CPU.
 
-[Train on Colab](#train-on-colab) · [Architecture](#architecture) · [Training objectives](#training-objectives) · [Repository structure](#repository-structure) · [Results](#results) · [Evaluation and inference](#evaluation-and-inference)
+[Project motivation](#project-motivation) · [Train on Colab](#train-on-colab) · [Architecture](#architecture) · [Training objectives](#training-objectives) · [Repository structure](#repository-structure) · [Results](#results) · [Evaluation and inference](#evaluation-and-inference)
+
+## Project motivation
+
+This project explores how much visual information a small language model needs to write a caption that describes the image it was given. A pretrained vision encoder produces features for image patches, while SmolLM expects token embeddings. The model learns a bridge between those representations. A DistilBERT Q-Former selects and combines information from the image features, and a small projection network turns its output into a visual prefix SmolLM can read.
+
+Training has two stages. First, the Q-Former learns to score matching images and captions above mismatched pairs. Then the projector and lightweight LoRA adapters help SmolLM use the visual prefix to generate a caption. Keeping the vision encoder and base language-model weights frozen makes this a smaller fine-tuning problem that can be run on a Colab T4.
+
+A fluent caption can still describe the wrong scene. The evaluation therefore scores captions with the correct images, with images swapped across examples, and with the visual prefix zeroed. Those comparisons show how much the model relies on the image on the held-out test set.
 
 ## Results
 
