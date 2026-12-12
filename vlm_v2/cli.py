@@ -59,7 +59,7 @@ def parser():
     export.add_argument("--output", type=Path, required=True)
     export.add_argument("--merge", action="store_true")
     export.add_argument("--metrics", type=Path)
-    export.add_argument("--probe", type=Path, default=Path("sample.png"))
+    export.add_argument("--probe", type=Path, help="Optional image for export verification")
     export.add_argument("--archive", action="store_true")
     caption = commands.add_parser("caption")
     caption.add_argument("images", type=Path, nargs="+")
@@ -141,7 +141,7 @@ def run_pipeline(cfg, args):
         export_key = digest([source_hash, metrics_hash])
         destination = args.export_dir or cfg.run_root / "exports" / f"best-{export_key[:12]}"
         if not destination.exists():
-            export_model(source, destination, metrics=matching_metrics, probe=Path("sample.png"), device=device_for(cfg))
+            export_model(source, destination, metrics=matching_metrics, device=device_for(cfg))
         else:
             saved = read_json(destination / "model.json")
             evaluation = destination / "evaluation.json"

@@ -194,18 +194,21 @@ def export_model(source, destination, *, merge=False, metrics=None, probe=None, 
             "training metadata. Caption accuracy depends on the training data and image content. "
             "The export requires access to its pinned vision backbone and, for adapter exports, "
             "its pinned base language model.\n", encoding="utf-8")
-        if probe:
-            from PIL import Image
-            from .config import DecodeConfig
-            settings = DecodeConfig(max_new_tokens=4)
-            with Image.open(probe) as image:
-                image = image.convert("RGB")
-                expected = captioner.captions([image], settings)
-                del captioner, model, llm
-                exported = Captioner.load(temporary, device, architecture=config.architecture)
-                actual = exported.captions([image], settings)
-            if actual != expected:
-                raise ValueError(f"Export round-trip caption changed: {expected!r} versus {actual!r}")
+        from PIL import Image
+        from .config import DecodeConfig
+
+        if probe is None:
+            image = Image.new("RGB", (32, 32), color=(93, 121, 150))
+        else:
+            with Image.open(probe) as original:
+                image = original.convert("RGB")
+        settings = DecodeConfig(max_new_tokens=4)
+        expected = captioner.captions([image], settings)
+        del captioner, model, llm, module
+        exported = Captioner.load(temporary, device, architecture=config.architecture)
+        actual = exported.captions([image], settings)
+        if actual != expected:
+            raise ValueError(f"Export round-trip caption changed: {expected!r} versus {actual!r}")
         temporary.rename(destination)
     finally:
         if temporary.exists():

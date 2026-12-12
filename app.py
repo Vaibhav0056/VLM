@@ -64,7 +64,7 @@ def main():
     parser.add_argument("--v1", type=Path)
     parser.add_argument("--v2", type=Path)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
-    parser.add_argument("--examples", type=Path, nargs="*", default=[Path("sample.png")])
+    parser.add_argument("--examples", type=Path, nargs="*", default=[])
     args = parser.parse_args()
     sources = {version: path for version, path in (("V2", args.v2), ("V1", args.v1)) if path}
     if not sources:

@@ -114,8 +114,7 @@ def test_frozen_encoder_and_query_caching(prepared):
 def test_notebook_cells_and_commands():
     import nbformat
 
-    paths = sorted(Path("notebooks").glob("*.ipynb"))
-    assert len(paths) == 6
+    paths = [Path("notebooks") / name for name in ("inference_demo.ipynb", "train_and_evaluate.ipynb")]
     for path in paths:
         notebook = nbformat.read(path, as_version=4)
         nbformat.validate(notebook)
@@ -126,7 +125,7 @@ def test_notebook_cells_and_commands():
             code = ast.parse(cell.source, filename=str(path))
             for node in ast.walk(code):
                 if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-                    if node.func.id in {"vlm", "smoke"} and node.args:
+                    if node.func.id == "vlm" and node.args:
                         first = node.args[0]
                         if isinstance(first, ast.Constant) and isinstance(first.value, str):
                             values = {"split": "test", "RESUME": "latest"}
@@ -139,7 +138,7 @@ def test_notebook_cells_and_commands():
 
 
 def test_colab_summary_records_failed_step(tmp_path):
-    path = Path("notebooks/05_end_to_end_pipeline.ipynb")
+    path = Path("notebooks/train_and_evaluate.ipynb")
     notebook = json.loads(path.read_text(encoding="utf-8"))
     source = next(cell["source"] for cell in notebook["cells"] if "summary_path = RUN_ROOT" in cell["source"])
 

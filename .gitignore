@@ -13,6 +13,7 @@ dist/
 artifacts/
 checkpoints/
 exports/
+/best-*/
 cache/
 logs/
 runs/

@@ -9,7 +9,7 @@ processor = ViTImageProcessor.from_pretrained(model_name)
 
 model = PretrainedVisionEncoder(model_name)
 
-image = Image.open("sample.png").convert("RGB")
+image = Image.new("RGB", (224, 224), color="steelblue")
 
 inputs = processor(
     images=image,
